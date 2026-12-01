@@ -1007,6 +1007,54 @@
   .zoomLuz { position:absolute; inset:0; z-index:3; pointer-events:none; opacity:0; transition:opacity .3s;
     background:radial-gradient(circle at var(--mx,50%) var(--my,30%), rgba(255,255,255,.38), rgba(255,255,255,0) 55%); }
   .zoomCarta.mueve .zoomLuz { opacity:1; }
+
+  /* ===== Perfil y cuenta ===== */
+  body { padding-top:112px; }
+  #cuBtn { position:fixed; right:14px; top:14px; z-index:6; width:46px; height:46px; padding:0; border-radius:50%; font-size:1.5rem; line-height:1;
+    display:flex; align-items:center; justify-content:center; background:rgba(20,20,30,.72); color:#fff; border:2px solid rgba(255,255,255,.6);
+    box-shadow:0 2px 10px rgba(0,0,0,.4); transition:transform .2s, box-shadow .2s; }
+  #cuBtn:hover { transform:scale(1.07); box-shadow:0 0 14px rgba(255,255,255,.45), 0 2px 10px rgba(0,0,0,.4); }
+  #cuAv { width:100%; height:100%; border-radius:50%; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+  #cuAv img { width:100%; height:100%; object-fit:cover; display:block; }
+  #cuBtn.on::after { content:""; position:absolute; right:-2px; bottom:-2px; width:13px; height:13px; border-radius:50%; background:#3ddc6b; border:2px solid #14141e; }
+  #monedero { left:auto; right:14px; top:68px; }
+  @media (max-width:760px) {
+    #monedero { right:12px; top:68px; }
+    #dexBtn { top:66px; left:12px; right:auto; }
+    #recBtn { top:66px; left:88px; right:auto; }
+    #menuView .logo { margin-top:42px; }
+  }
+  .cuBox { width:min(640px,100%); position:relative; }
+  .cuBox h2 { padding-right:46px; }
+  .cuBox h3 { margin:8px 0 0; font-size:1.02rem; }
+  .cuBox input[type=text], .cuBox input[type=email], .cuBox input[type=password], .cuBox input[type=search] {
+    padding:10px 12px; border-radius:10px; border:2px solid rgba(120,120,140,.5); background:var(--card); color:inherit; font:inherit; width:100%; box-sizing:border-box; }
+  .cuHead { display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  .cuAvBig { width:96px; height:96px; border-radius:50%; overflow:hidden; display:flex; align-items:center; justify-content:center; font-size:2.6rem; flex:none;
+    background:rgba(120,120,140,.25); border:3px solid var(--accent); }
+  .cuAvBig img { width:100%; height:100%; object-fit:cover; display:block; }
+  .cuHeadR { flex:1 1 220px; display:flex; flex-direction:column; gap:8px; }
+  .cuRow { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .cuFavBox { display:flex; gap:14px; align-items:center; padding:10px; border-radius:14px; background:rgba(120,120,140,.14); flex-wrap:wrap; }
+  .cuFavBox img { width:84px; height:84px; object-fit:contain; flex:none; }
+  .cuFavBox .nom { font-weight:800; font-size:1.1rem; }
+  .cuFavBox .acc { display:flex; gap:8px; flex-wrap:wrap; margin-left:auto; }
+  .cuCartas { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .cuSlot { position:relative; }
+  .cuSlot .vacio { width:100%; aspect-ratio:245 / 342; display:flex; align-items:center; justify-content:center; font-size:2rem; padding:0;
+    border:2px dashed rgba(120,120,140,.6); border-radius:10px; background:transparent; color:var(--muted); }
+  .cuSlot .quita { position:absolute; top:-8px; right:-8px; z-index:6; width:26px; height:26px; padding:0; border-radius:50%; font-size:.8rem; }
+  .cuCuenta { padding:12px; border-radius:14px; background:rgba(120,120,140,.14); display:flex; flex-direction:column; gap:10px; }
+  .cuMsg { min-height:1.2em; font-weight:700; font-size:.88rem; }
+  .cuMsg.ok { color:#2e9d57; } .cuMsg.err { color:#d33; }
+  .cuEstado { font-size:.88rem; color:var(--muted); }
+  .cuPick { display:grid; grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); gap:8px; max-height:52vh; overflow:auto; padding:2px; }
+  .cuPick button.pk { display:flex; flex-direction:column; align-items:center; gap:2px; padding:6px; font-size:.78rem; background:rgba(120,120,140,.16); color:var(--text); border-radius:12px; }
+  .cuPick button.pk img { width:64px; height:64px; object-fit:contain; }
+  .cuPick.cuPickC { grid-template-columns:repeat(auto-fill,minmax(112px,1fr)); }
+  .cuBtns { display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+  .cuVer { padding:10px 12px; border-radius:12px; background:rgba(120,120,140,.16); display:flex; flex-direction:column; gap:2px; }
+  .cuVer small { color:var(--muted); }
 </style>
 </head>
 <body>
@@ -1019,6 +1067,7 @@
   <div id="bgColor"></div>
   <!-- Ajustes -->
   <button id="gear" title="Ajustes" aria-label="Ajustes" aria-expanded="false">⚙️</button>
+  <button id="cuBtn" title="Mi perfil" aria-label="Mi perfil"><span id="cuAv">👤</span></button>
   <div id="settings" hidden>
     <h2>⚙️ Ajustes</h2>
     <label for="vol">Volumen de los gritos</label>
@@ -1032,13 +1081,13 @@
 
   <button id="dexBtn" title="Abrir la Pokédex" aria-label="Abrir la Pokédex" hidden><svg class="bookIcon" viewBox="0 0 48 40" aria-hidden="true"><path d="M24 8 C18 3 9 3 3 6 V34 C9 31 18 31 24 36 C30 31 39 31 45 34 V6 C39 3 30 3 24 8 Z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M24 9 V35" stroke="#c0210a" stroke-width="2"/><path d="M8 12 C12 10.5 17 11 20 13 M8 18 C12 16.5 17 17 20 19 M8 24 C12 22.5 17 23 20 25 M28 13 C31 11 36 10.5 40 12 M28 19 C31 17 36 16.5 40 18 M28 25 C31 23 36 22.5 40 24" fill="none" stroke="#c9ccd6" stroke-width="1.8" stroke-linecap="round"/><path d="M34 3.5 V15 L37.5 12 L41 15 V4.8 C39 3.8 36.5 3.4 34 3.5 Z" fill="#ffcb05" stroke="#b78900" stroke-width="1"/></svg><span>Pokédex</span></button>
 
-  <button id="recBtn" title="Perfil y récords" aria-label="Perfil y récords" hidden>
+  <button id="recBtn" title="Récords y medallas" aria-label="Récords y medallas" hidden>
     <svg class="medalIcon" viewBox="0 0 48 48" aria-hidden="true">
       <path d="M14 2h8l6 15h-8z" fill="#e3350d"/><path d="M34 2h-8l-6 15h8z" fill="#fff"/>
       <circle cx="24" cy="30" r="14" fill="#f5c518" stroke="#fff3b0" stroke-width="2"/>
       <circle cx="24" cy="30" r="9.5" fill="none" stroke="#b8860b" stroke-width="1.5"/>
       <path d="M24 23l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="#b8860b"/>
-    </svg><span>Perfil</span></button>
+    </svg><span>Récords</span></button>
 
   <!-- MENÚ PRINCIPAL -->
   <section class="view" id="menuView">
@@ -1477,6 +1526,10 @@
     <div class="abGrid" id="abGrid"></div>
   </section>
 
+  <div class="modalBg" id="cuModal" hidden><div class="modal cuBox" id="cuBox" role="dialog" aria-modal="true"></div></div>
+  <div class="modalBg" id="cuDlg" hidden style="z-index:50"><div class="modal" id="cuDlgBox" role="dialog" aria-modal="true"></div></div>
+  <input type="file" id="cuFile" accept="image/*" hidden>
+  <input type="file" id="cuImp" accept="application/json,.json" hidden>
   <div class="modalBg" id="cartaModal" hidden>
     <div class="modal cartaModal" id="cartaModalBox" role="dialog" aria-modal="true"></div>
   </div>
@@ -4945,6 +4998,425 @@ document.addEventListener("keydown", e => {
   im.onerror = () => { i++; if (i < f.length) im.src = f[i]; else im.hidden = true; };
   im.src = f[0];
 })();
+
+/* ================== PERFIL Y CUENTAS ==================
+   Las cuentas usan Firebase (gratis): inicio de sesión con correo y contraseña + Firestore para guardar el progreso.
+   Para activarlas: crea un proyecto en https://console.firebase.google.com, activa Authentication (correo/contraseña) y Firestore,
+   añade una app web y copia sus datos aquí abajo. Reglas de Firestore recomendadas:
+     match /usuarios/{uid} { allow read, write: if request.auth != null && request.auth.uid == uid; }
+   Mientras FIREBASE_CONFIG esté vacío, el perfil (foto, favoritos) funciona igual pero guardado solo en este navegador. */
+const FIREBASE_CONFIG = { apiKey: "AIzaSyCkcyvTd_N2kE11SQcq4IB2aQSEnzO0u-s", authDomain: "pokedex-oculta.firebaseapp.com", projectId: "pokedex-oculta", appId: "1:75609347367:web:54f315e61b00d984ff0502" };
+const FB_VER = "10.14.1";
+// Todo lo que se guarda en la cuenta (las claves de localStorage del programa + el perfil)
+const SYNC_KEYS = ["pokedexTienda", "pokedexRecords", "pokedexMedallas", "pokedexGeneraciones", "pokedexOlvidados", "pokedexVolumen", "pdxPerfil"];
+const PERFIL_K = "pdxPerfil", META_K = "pdxSync";   // META_K (uid, rev, sucio) es solo de este navegador y no se sube
+const _setItem = Storage.prototype.setItem, _removeItem = Storage.prototype.removeItem;
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+
+const SY = { user: null, estado: "fuera", ult: 0, ver: 0, ocupado: false, pend: false, timer: null, errTimer: null, cargando: false, pendCarga: false, forzar: false, eligiendo: false, chk: Date.now(), cfg: "ok" };
+const PERFIL = { nombre: "", foto: "", fav: 0, cartas: [] };
+try { Object.assign(PERFIL, JSON.parse(localStorage.getItem(PERFIL_K) || "{}")); } catch (e) {}
+if (!Array.isArray(PERFIL.cartas)) PERFIL.cartas = [];
+
+const metaGet = () => { try { return JSON.parse(localStorage.getItem(META_K) || "null"); } catch (e) { return null; } };
+const metaSet = m => { try { _setItem.call(localStorage, META_K, JSON.stringify(m)); } catch (e) {} };
+const metaBorrar = () => { try { _removeItem.call(localStorage, META_K); } catch (e) {} };
+
+// Cualquier cambio en las claves guardadas marca "pendiente de subir". Mientras se carga/importa un progreso se bloquean las escrituras para que nada lo pise.
+Storage.prototype.setItem = function (k, v) {
+  if (this === localStorage && SY.cargando && SYNC_KEYS.includes(k)) return;
+  _setItem.call(this, k, v);
+  if (this === localStorage && SYNC_KEYS.includes(k)) syncCambio();
+};
+Storage.prototype.removeItem = function (k) {
+  if (this === localStorage && SY.cargando && SYNC_KEYS.includes(k)) return;
+  _removeItem.call(this, k);
+  if (this === localStorage && SYNC_KEYS.includes(k)) syncCambio();
+};
+
+function guardarPerfil() {
+  try { localStorage.setItem(PERFIL_K, JSON.stringify(PERFIL)); } catch (e) { toast("No se pudo guardar el perfil"); }
+  pintarCuBtn();
+}
+function pintarCuBtn() {
+  $("cuAv").innerHTML = PERFIL.foto ? `<img alt="" src="${PERFIL.foto}">` : "👤";
+  $("cuBtn").classList.toggle("on", !!SY.user);
+  $("cuBtn").title = SY.user ? `Mi perfil · ${SY.user.email}` : "Mi perfil";
+}
+
+/* --- Servidor (Firebase). Para usar otro servicio, define window.PDX_BACKEND con estos mismos métodos --- */
+function backendFirebase() {
+  let auth, db, uid = null, email = "";
+  const fb = {};
+  return {
+    ok: !!FIREBASE_CONFIG.apiKey,
+    async init(alUsuario) {
+      const base = `https://www.gstatic.com/firebasejs/${FB_VER}/`;
+      const [A, Au, F] = await Promise.all(["firebase-app.js", "firebase-auth.js", "firebase-firestore.js"].map(f => import(base + f)));
+      Object.assign(fb, Au, F);
+      const app = A.initializeApp(FIREBASE_CONFIG);
+      auth = Au.getAuth(app); db = F.getFirestore(app);
+      Au.onAuthStateChanged(auth, u => { uid = u ? u.uid : null; email = u ? u.email : ""; alUsuario(u ? { uid: u.uid, email: u.email } : null); });
+    },
+    registrar: (e, p) => fb.createUserWithEmailAndPassword(auth, e, p),
+    entrar: (e, p) => fb.signInWithEmailAndPassword(auth, e, p),
+    salir: () => fb.signOut(auth),
+    recuperar: e => fb.sendPasswordResetEmail(auth, e),
+    async leer() {
+      const s = await fb.getDoc(fb.doc(db, "usuarios", uid));
+      if (!s.exists()) return null;
+      const d = s.data(); return { rev: d.rev || 0, datos: d.datos || {} };
+    },
+    escribir(datos, revEsperada) {            // falla con "conflicto" si otro dispositivo guardó mientras tanto
+      const ref = fb.doc(db, "usuarios", uid);
+      return fb.runTransaction(db, async tx => {
+        const s = await tx.get(ref), actual = s.exists() ? (s.data().rev || 0) : 0;
+        if (actual !== revEsperada) throw new Error("conflicto");
+        const rev = Math.max(Date.now(), actual + 1);
+        tx.set(ref, { datos, rev, email }); return rev;
+      });
+    },
+  };
+}
+const BE = window.PDX_BACKEND || backendFirebase();
+
+/* --- Sincronización --- */
+function recogerDatos() {
+  const d = {};
+  SYNC_KEYS.forEach(k => { const v = localStorage.getItem(k); if (v != null) d[k] = v; });
+  return d;
+}
+function resumen(datos) {
+  const j = k => { try { return JSON.parse(datos[k]); } catch (e) { return null; } };
+  const n = x => Array.isArray(x) ? x.length : (x && typeof x === "object") ? Object.keys(x).length : 0;
+  const ti = j("pokedexTienda") || {}, perf = j(PERFIL_K) || {};
+  return { monedas: +ti.monedas || 0, cartas: n(ti.col), records: n(j("pokedexRecords")), medallas: n(j("pokedexMedallas")), olvidados: n(j("pokedexOlvidados")),
+    perfil: !!(perf.nombre || perf.foto || perf.fav || (perf.cartas && perf.cartas.length)) };
+}
+const hayProgreso = d => { const r = resumen(d); return r.monedas > 0 || r.cartas > 0 || r.records > 0 || r.medallas > 0 || r.olvidados > 0 || r.perfil; };
+
+function setEstado(e) { SY.estado = e; cuRefrescar(); }
+function syncCambio() {
+  if (!SY.user || SY.cargando) return;
+  SY.ver++;
+  const m = metaGet() || { rev: 0 }; m.uid = SY.user.uid; m.sucio = true; metaSet(m);
+  setEstado("sucio");
+  clearTimeout(SY.timer); SY.timer = setTimeout(subir, 4000);
+}
+async function subir() {
+  clearTimeout(SY.timer);
+  if (!SY.user) return;
+  if (SY.ocupado) { SY.pend = true; return; }
+  SY.ocupado = true; setEstado("guardando");
+  const v0 = SY.ver;
+  try {
+    const m = metaGet() || { rev: 0 };
+    const rev = await BE.escribir(recogerDatos(), m.rev || 0);
+    const cambio = SY.ver !== v0;                        // hubo cambios mientras se subía
+    metaSet({ uid: SY.user.uid, rev, sucio: cambio }); SY.ult = Date.now();
+    setEstado(cambio ? "sucio" : "ok");
+    if (cambio) SY.timer = setTimeout(subir, 1500);
+  } catch (e) {
+    if (e && e.message === "conflicto") { SY.ocupado = false; setEstado("sync"); await sincronizar(); }
+    else { setEstado("error"); clearTimeout(SY.errTimer); SY.errTimer = setTimeout(subir, 30000); }
+  } finally {
+    SY.ocupado = false;
+    if (SY.pend) { SY.pend = false; subir(); }
+  }
+}
+// Cargar o preguntar solo cuando no se interrumpe nada: en el menú (o al iniciar sesión desde el perfil) y sin una ronda del casino en marcha
+const puedeInterrumpir = () => !(typeof CS !== "undefined" && CS.busy) && (!$("menuView").hidden || SY.forzar);
+async function sincronizar() {
+  if (!SY.user) return;
+  setEstado("sync");
+  let nube;
+  try { nube = await BE.leer(); } catch (e) { setEstado("error"); return; }
+  const m = metaGet(), mio = !!m && m.uid === SY.user.uid;
+  if (!nube) { metaSet({ uid: SY.user.uid, rev: 0, sucio: true }); SY.ver++; await subir(); return; }
+  if (mio && m.rev === nube.rev) { if (m.sucio) await subir(); else setEstado("ok"); return; }
+  const diferir = () => { SY.pendCarga = true; setEstado("sucio"); toast("☁️ Hay un progreso distinto en tu cuenta; se resolverá al volver al menú", 4500); };
+  if ((mio && !m.sucio) || !hayProgreso(recogerDatos())) { if (!puedeInterrumpir()) return diferir(); return aplicarNube(nube); }
+  if (!puedeInterrumpir()) return diferir();
+  await elegirVersion(nube);
+}
+async function aplicarNube(nube) {
+  SY.cargando = true;
+  SYNC_KEYS.forEach(k => { if (nube.datos[k] != null) _setItem.call(localStorage, k, nube.datos[k]); else _removeItem.call(localStorage, k); });
+  metaSet({ uid: SY.user.uid, rev: nube.rev, sucio: false });
+  toast("☁️ Progreso cargado desde tu cuenta", 2500);
+  await esperar(1000); location.reload();
+}
+async function elegirVersion(nube) {
+  if (SY.eligiendo) return;
+  SY.eligiendo = true;
+  try {
+    const loc = resumen(recogerDatos()), cl = resumen(nube.datos);
+    const fila = (t, r, f) => `<div class="cuVer"><b>${t}</b><span>${fmtN(r.monedas)} pokemonedas · ${r.cartas} cartas · ${r.records} récords</span>${f ? `<small>${f}</small>` : ""}</div>`;
+    const i = await cuDialogo(`<h2>☁️ ¿Qué progreso quieres conservar?</h2><p class="modalSub">Hay datos distintos en este navegador y en tu cuenta. Solo se conservará uno de los dos.</p>` +
+      fila("En este navegador", loc) + fila("En tu cuenta", cl, "Guardado el " + new Date(nube.rev).toLocaleString("es-ES")),
+      ["Usar el de mi cuenta", "Usar el de este navegador", "Cancelar y cerrar sesión"]);
+    if (i === 0) return await aplicarNube(nube);
+    if (i === 1) { metaSet({ uid: SY.user.uid, rev: nube.rev, sucio: true }); SY.ver++; setEstado("sucio"); await subir(); toast("☁️ Tu cuenta ahora usa el progreso de este navegador", 3000); return; }
+    await cerrarSesion(false);
+  } finally { SY.eligiendo = false; }
+}
+function cuDialogo(html, botones) {
+  return new Promise(res => {
+    const bg = $("cuDlg"), box = $("cuDlgBox");
+    box.innerHTML = html + '<div class="cuBtns"></div>';
+    botones.forEach((t, i) => { const b = mk("button", i === 0 ? "" : "sec", t); b.addEventListener("click", () => { bg.hidden = true; res(i); }); box.lastChild.appendChild(b); });
+    bg.hidden = false;
+  });
+}
+async function cerrarSesion(preguntar) {
+  let borrar = false;
+  if (preguntar !== false) {
+    const i = await cuDialogo(`<h2>Cerrar sesión</h2><p class="modalSub">Tu progreso queda guardado en tu cuenta. ¿Quieres también borrarlo de este navegador? Es lo recomendable en un ordenador compartido.</p>`,
+      ["Solo cerrar sesión", "Cerrar sesión y borrar de este navegador", "Cancelar"]);
+    if (i === 2) return;
+    borrar = i === 1;
+  }
+  const m = metaGet();
+  if (SY.user && m && m.sucio) { await subir(); const m2 = metaGet(); if (m2 && m2.sucio && borrar) { toast("No se pudo guardar tu progreso en la nube, así que no se borrará nada", 4000); borrar = false; } }
+  try { await BE.salir(); } catch (e) {}
+  metaBorrar();
+  if (borrar) { SY.cargando = true; SYNC_KEYS.forEach(k => _removeItem.call(localStorage, k)); toast("Sesión cerrada y datos borrados de este navegador"); await esperar(900); location.reload(); }
+}
+function alUsuario(u) {
+  SY.user = u; pintarCuBtn();
+  if (!u) { metaBorrar(); SY.estado = "fuera"; cuRefrescar(true); return; }
+  cuRefrescar(true);
+  sincronizar().finally(() => { SY.forzar = false; cuRefrescar(true); });
+}
+async function cuIniciar() {
+  if (!BE.ok) { SY.cfg = "no"; return; }
+  try { await BE.init(alUsuario); SY.cfg = "ok"; } catch (e) { SY.cfg = "fallo"; }
+  cuRefrescar(true);
+}
+const _showView = showView;
+showView = function (id) {
+  _showView(id);
+  if (id === "menuView" && SY.user && SY.pendCarga) { SY.pendCarga = false; setTimeout(sincronizar, 300); }
+};
+document.addEventListener("visibilitychange", () => {
+  const m = metaGet() || {};
+  if (document.visibilityState === "hidden") { if (SY.user && m.sucio) subir(); }
+  else if (SY.user && !m.sucio && !SY.ocupado && Date.now() - SY.chk > 60000 && !$("menuView").hidden) { SY.chk = Date.now(); sincronizar(); }
+});
+window.addEventListener("pagehide", () => { const m = metaGet() || {}; if (SY.user && m.sucio) subir(); });
+
+/* --- Copia de seguridad en archivo --- */
+function exportarProgreso() {
+  const d = new Date(), f = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const blob = new Blob([JSON.stringify({ app: "pokedex-oculta", version: 1, fecha: d.toISOString(), datos: recogerDatos() }, null, 1)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `pokedex_progreso_${f}.json`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast("💾 Copia de seguridad descargada");
+}
+async function importarProgreso(file) {
+  if (!file) return;
+  let obj; try { obj = JSON.parse(await file.text()); } catch (e) { return toast("El archivo no es válido"); }
+  const datos = obj && obj.app === "pokedex-oculta" && obj.datos && typeof obj.datos === "object" ? obj.datos : null;
+  if (!datos) return toast("Ese archivo no parece una copia de seguridad de este programa");
+  for (const k of Object.keys(datos)) {
+    let ok = SYNC_KEYS.includes(k) && typeof datos[k] === "string";
+    if (ok) { try { JSON.parse(datos[k]); } catch (e) { ok = false; } }
+    if (!ok) delete datos[k];
+  }
+  const r = resumen(datos);
+  const i = await cuDialogo(`<h2>💾 Importar progreso</h2><p class="modalSub">Esto sustituirá el progreso de este navegador por el del archivo: <b>${fmtN(r.monedas)}</b> pokemonedas, <b>${r.cartas}</b> cartas y <b>${r.records}</b> récords.${SY.user ? " Como tienes la sesión iniciada, también se guardará en tu cuenta." : ""}</p>`, ["Importar", "Cancelar"]);
+  if (i !== 0) return;
+  SY.cargando = true;
+  SYNC_KEYS.forEach(k => { if (datos[k] != null) _setItem.call(localStorage, k, datos[k]); else _removeItem.call(localStorage, k); });
+  if (SY.user) metaSet({ uid: SY.user.uid, rev: (metaGet() || {}).rev || 0, sucio: true });
+  toast("✔ Progreso importado"); await esperar(900); location.reload();
+}
+
+/* --- Ventana de perfil --- */
+const CU = { vista: "main", slot: 0, sig: "" };
+function abrirCuenta() {
+  if (typeof CS !== "undefined" && CS.busy) return toast("Termina la ronda del casino antes de abrir el perfil");
+  CU.vista = "main"; cuRender(); $("cuModal").hidden = false;
+}
+const cerrarCuenta = () => { $("cuModal").hidden = true; };
+function cuRender() { ({ main: cuMain, poke: cuPickPoke, carta: cuPickCarta }[CU.vista])(); }
+function errTxt(e) {
+  const c = (e && e.code) || "";
+  const t = {
+    "auth/invalid-email": "El correo no es válido", "auth/missing-password": "Escribe la contraseña",
+    "auth/user-not-found": "No existe ninguna cuenta con ese correo", "auth/wrong-password": "Contraseña incorrecta", "auth/invalid-credential": "Correo o contraseña incorrectos",
+    "auth/email-already-in-use": "Ya existe una cuenta con ese correo: inicia sesión", "auth/weak-password": "La contraseña es muy débil (mínimo 6 caracteres)",
+    "auth/too-many-requests": "Demasiados intentos: espera un poco y vuelve a probar", "auth/network-request-failed": "Sin conexión con el servidor",
+    "auth/operation-not-allowed": "El acceso con correo y contraseña no está activado en Firebase", "auth/unauthorized-domain": "Esta dirección web no está autorizada en Firebase (Authentication → Configuración → Dominios autorizados)",
+    "auth/operation-not-supported-in-this-environment": "Las cuentas solo funcionan desde la web, no abriendo el archivo en local", "auth/user-disabled": "Esa cuenta está desactivada",
+  }[c];
+  return t || ("No se pudo completar la acción" + (c ? ` (${c})` : ""));
+}
+function cuMsg(txt, ok) { const m = $("cuMsg"); if (m) { m.textContent = txt || ""; m.className = "cuMsg " + (txt ? (ok ? "ok" : "err") : ""); } }
+function cuEstadoTxt() {
+  const hora = SY.ult ? new Date(SY.ult).toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" }) : "";
+  return { guardando: "⏳ Guardando…", sync: "⏳ Comprobando tu cuenta…", ok: "☁️ Progreso guardado" + (hora ? ` (${hora})` : ""), sucio: "✎ Cambios pendientes de guardar…", error: "⚠ Sin conexión con el servidor; se reintentará solo" }[SY.estado] || "";
+}
+function cuRefrescar(forzar) {
+  if ($("cuModal").hidden || CU.vista !== "main" || !$("cuCuenta")) return;
+  const sig = (SY.user ? SY.user.uid : "-") + "|" + SY.cfg + "|" + SY.estado + "|" + SY.ult;
+  if (!forzar && sig === CU.sig) return;
+  cuPintarCuenta();
+}
+function cuPintarCuenta() {
+  const c = $("cuCuenta"); if (!c) return;
+  CU.sig = (SY.user ? SY.user.uid : "-") + "|" + SY.cfg + "|" + SY.estado + "|" + SY.ult;
+  if (SY.cfg === "no") {
+    c.innerHTML = `<div class="modalSub">Las cuentas en la nube todavía no están activadas en esta web (falta rellenar <b>FIREBASE_CONFIG</b> en el código). Tu perfil y tu progreso se guardan solo en este navegador; mientras tanto puedes pasarlos con la copia de seguridad de abajo.</div>`; return;
+  }
+  if (SY.cfg === "fallo") {
+    c.innerHTML = `<div class="modalSub">No se pudo conectar con el servidor de cuentas (¿sin internet?).</div><div class="cuRow"><button class="sec" id="cuReint">🔄 Reintentar</button></div>`;
+    $("cuReint").addEventListener("click", async () => { SY.cfg = "ok"; await cuIniciar(); }); return;
+  }
+  if (SY.user) {
+    c.innerHTML = `<div>Sesión iniciada como <b>${esc(SY.user.email)}</b></div><div class="cuEstado" id="cuEst">${cuEstadoTxt()}</div>
+      <div class="cuRow"><button id="cuGuardar">☁️ Guardar ahora</button><button class="sec" id="cuSalir">Cerrar sesión</button></div>`;
+    $("cuGuardar").addEventListener("click", () => { const m = metaGet() || {}; m.uid = SY.user.uid; m.sucio = true; metaSet(m); subir(); });
+    $("cuSalir").addEventListener("click", () => cerrarSesion());
+    return;
+  }
+  c.innerHTML = `<div class="modalSub">Inicia sesión para guardar tu progreso en la nube y usarlo desde cualquier navegador o dispositivo. Si creas una cuenta, se guardará el progreso que tienes ahora.</div>
+    <input type="email" id="cuEmail" placeholder="Correo electrónico" autocomplete="email">
+    <input type="password" id="cuPass" placeholder="Contraseña (mínimo 6 caracteres)" autocomplete="current-password">
+    <div class="cuMsg" id="cuMsg" role="status"></div>
+    <div class="cuRow"><button id="cuEntrar">Iniciar sesión</button><button class="sec" id="cuCrear">Crear cuenta</button><button class="sec" id="cuOlvido">¿Olvidaste la contraseña?</button></div>`;
+  $("cuEntrar").addEventListener("click", () => cuAccion("entrar"));
+  $("cuCrear").addEventListener("click", () => cuAccion("nuevo"));
+  $("cuOlvido").addEventListener("click", () => cuAccion("reset"));
+  $("cuPass").addEventListener("keydown", e => { if (e.key === "Enter") cuAccion("entrar"); });
+}
+async function cuAccion(modo) {
+  const email = $("cuEmail").value.trim(), pass = $("cuPass").value;
+  if (!/^\S+@\S+\.\S+$/.test(email)) return cuMsg("Escribe un correo válido");
+  if (modo === "reset") { try { await BE.recuperar(email); cuMsg("📧 Si el correo existe, te hemos enviado un enlace para cambiar la contraseña", true); } catch (e) { cuMsg(errTxt(e)); } return; }
+  if (pass.length < 6) return cuMsg("La contraseña debe tener al menos 6 caracteres");
+  const bs = [...$("cuCuenta").querySelectorAll("button")]; bs.forEach(b => b.disabled = true); cuMsg("⏳ Un momento…", true);
+  SY.forzar = true;
+  try { await (modo === "nuevo" ? BE.registrar(email, pass) : BE.entrar(email, pass)); cuMsg(""); }
+  catch (e) { SY.forzar = false; bs.forEach(b => b.disabled = false); cuMsg(errTxt(e)); }
+}
+
+function cuMain() {
+  const box = $("cuBox");
+  const fav = PERFIL.fav && ENT_POR_ID.get(PERFIL.fav);
+  box.innerHTML = `<button class="sec cerrar" id="cuX" aria-label="Cerrar">✕</button><h2>👤 Mi perfil</h2>
+    <div class="cuHead"><div class="cuAvBig">${PERFIL.foto ? `<img alt="" src="${PERFIL.foto}">` : "👤"}</div>
+      <div class="cuHeadR"><input type="text" id="cuNombre" maxlength="20" placeholder="Tu nombre de entrenador" value="${esc(PERFIL.nombre)}" aria-label="Nombre">
+        <div class="cuRow"><button class="sec" id="cuFoto">📷 ${PERFIL.foto ? "Cambiar foto" : "Poner foto"}</button>${PERFIL.foto ? '<button class="sec" id="cuFotoQ">Quitar foto</button>' : ""}</div></div></div>
+    <h3>⭐ Pokémon favorito</h3><div class="cuFavBox" id="cuFav"></div>
+    <h3>🃏 Cartas favoritas</h3><div class="cuCartas" id="cuCartas"></div><div class="modalSub" id="cuCNota"></div>
+    <h3>☁️ Cuenta</h3><div class="cuCuenta" id="cuCuenta"></div>
+    <h3>💾 Copia de seguridad</h3>
+    <div class="modalSub">Descarga tu progreso en un archivo o impórtalo aquí (por ejemplo, el que tenías en otro navegador o en la versión local).</div>
+    <div class="cuRow"><button class="sec" id="cuExp">⬇ Exportar progreso</button><button class="sec" id="cuImpBtn">⬆ Importar progreso</button><button class="sec" id="cuRec">🏅 Récords y medallas</button></div>`;
+  $("cuX").addEventListener("click", cerrarCuenta);
+  $("cuNombre").addEventListener("change", e => { PERFIL.nombre = e.target.value.trim().slice(0, 20); guardarPerfil(); });
+  $("cuFoto").addEventListener("click", () => $("cuFile").click());
+  if ($("cuFotoQ")) $("cuFotoQ").addEventListener("click", () => { PERFIL.foto = ""; guardarPerfil(); cuRender(); });
+  // Pokémon favorito
+  const f = $("cuFav");
+  if (fav) {
+    const im = document.createElement("img"); im.alt = fav.n; cargarConRespaldo(im, fuentesImg(fav.id, false)); f.appendChild(im);
+    f.appendChild(mk("div", "nom", esc(fav.n)));
+    const acc = mk("div", "acc"); const a = mk("button", "sec", "Cambiar"), q = mk("button", "sec", "Quitar");
+    a.addEventListener("click", () => { CU.vista = "poke"; cuRender(); });
+    q.addEventListener("click", () => { PERFIL.fav = 0; guardarPerfil(); cuRender(); });
+    acc.append(a, q); f.appendChild(acc);
+  } else {
+    f.appendChild(mk("div", "modalSub", DATA.length ? "Aún no has elegido a tu Pokémon favorito." : "La Pokédex todavía no está cargada."));
+    if (DATA.length) { const a = mk("button", "", "Elegir Pokémon"); a.addEventListener("click", () => { CU.vista = "poke"; cuRender(); }); f.appendChild(mk("div", "acc")).appendChild(a); }
+  }
+  // Cartas favoritas (solo las que tienes)
+  if (CARTA.length) catalogo();
+  const g = $("cuCartas"), propias = PERFIL.cartas.filter(k => TI.col[k] && CATA_MAP && CATA_MAP.get(k));
+  for (let s = 0; s < 3; s++) {
+    const d = mk("div", "cuSlot"), k = PERFIL.cartas[s], v = k && TI.col[k] && CATA_MAP && CATA_MAP.get(k);
+    if (v) {
+      d.appendChild(tileCarta(v, { cant: TI.col[k], onclick: () => { CU.vista = "carta"; CU.slot = s; cuRender(); } }));
+      const q = mk("button", "sec quita", "✕"); q.title = "Quitar"; q.setAttribute("aria-label", "Quitar carta favorita");
+      q.addEventListener("click", () => { PERFIL.cartas[s] = ""; PERFIL.cartas = PERFIL.cartas.slice(0, 3); guardarPerfil(); cuRender(); });
+      d.appendChild(q);
+    } else {
+      const b = mk("button", "sec vacio", "＋"); b.setAttribute("aria-label", "Elegir carta favorita");
+      b.addEventListener("click", () => { if (!Object.keys(TI.col).length) return toast("Aún no tienes cartas: ¡abre sobres en la tienda!", 3000); CU.vista = "carta"; CU.slot = s; cuRender(); });
+      d.appendChild(b);
+    }
+    g.appendChild(d);
+  }
+  $("cuCNota").textContent = !CARTA.length ? "Todavía no hay cartas descargadas." : !Object.keys(TI.col).length ? "Cuando consigas cartas podrás elegir hasta 3 favoritas de tu colección." : "Elige hasta 3 de las cartas que ya has desbloqueado.";
+  $("cuExp").addEventListener("click", exportarProgreso);
+  $("cuImpBtn").addEventListener("click", () => $("cuImp").click());
+  $("cuRec").addEventListener("click", () => { cerrarCuenta(); $("recBtn").click(); });
+  cuPintarCuenta();
+}
+function cuPickCab(titulo, ph) {
+  $("cuBox").innerHTML = `<button class="sec cerrar" id="cuX" aria-label="Cerrar">✕</button><h2>${titulo}</h2>
+    <input type="search" id="cuBusca" placeholder="${ph}" autocomplete="off"><div class="cuPick" id="cuPick"></div>
+    <div class="cuBtns"><button class="sec" id="cuVolver">← Volver al perfil</button></div>`;
+  $("cuX").addEventListener("click", cerrarCuenta);
+  $("cuVolver").addEventListener("click", () => { CU.vista = "main"; cuRender(); });
+}
+function cuPickPoke() {
+  cuPickCab("⭐ Elige tu Pokémon favorito", "Busca por nombre o número…");
+  const lista = $("cuPick");
+  const pintar = () => {
+    const q = norm($("cuBusca").value), n = +$("cuBusca").value.replace(/\D/g, "");
+    const res = (q ? DATA.filter(p => norm(p.n).includes(q) || (n && String(p.id) === String(n))) : DATA).slice(0, q ? 90 : 60);
+    lista.innerHTML = "";
+    res.forEach(p => {
+      const b = mk("button", "pk"); const im = document.createElement("img"); im.alt = ""; im.loading = "lazy"; cargarConRespaldo(im, fuentesImg(p.id, false));
+      b.append(im, mk("span", "", esc(p.n)));
+      b.addEventListener("click", () => { PERFIL.fav = p.id; guardarPerfil(); CU.vista = "main"; cuRender(); });
+      lista.appendChild(b);
+    });
+    if (!res.length) lista.appendChild(mk("div", "modalSub", "No hay ningún Pokémon con ese nombre."));
+  };
+  let t; $("cuBusca").addEventListener("input", () => { clearTimeout(t); t = setTimeout(pintar, 150); });
+  pintar(); $("cuBusca").focus();
+}
+function cuPickCarta() {
+  cuPickCab(`🃏 Elige la carta favorita nº ${CU.slot + 1}`, "Busca por nombre de Pokémon…");
+  const lista = $("cuPick"); lista.classList.add("cuPickC");
+  catalogo();
+  const otras = new Set(PERFIL.cartas.filter((k, i) => i !== CU.slot));
+  const mias = Object.keys(TI.col).map(k => CATA_MAP.get(k)).filter(v => v && !otras.has(v.key)).sort((a, b) => b.precio - a.precio);
+  const pintar = () => {
+    const q = norm($("cuBusca").value), res = (q ? mias.filter(v => norm(v.c.p.n).includes(q)) : mias).slice(0, 60);
+    lista.innerHTML = "";
+    res.forEach(v => lista.appendChild(tileCarta(v, { cant: TI.col[v.key], onclick: () => {
+      while (PERFIL.cartas.length < CU.slot) PERFIL.cartas.push("");
+      PERFIL.cartas[CU.slot] = v.key; PERFIL.cartas = PERFIL.cartas.slice(0, 3); guardarPerfil(); CU.vista = "main"; cuRender();
+    } })));
+    if (!res.length) lista.appendChild(mk("div", "modalSub", mias.length ? "No hay ninguna carta tuya con ese nombre." : "No tienes cartas disponibles para elegir."));
+  };
+  let t; $("cuBusca").addEventListener("input", () => { clearTimeout(t); t = setTimeout(pintar, 150); });
+  pintar(); $("cuBusca").focus();
+}
+function procesarFoto(file) {
+  if (!file || !file.type.startsWith("image/")) return toast("Elige un archivo de imagen");
+  const url = URL.createObjectURL(file), im = new Image();
+  im.onload = () => {
+    const S = 160, c = document.createElement("canvas"); c.width = c.height = S;
+    const cx = c.getContext("2d"), lado = Math.min(im.width, im.height);
+    cx.fillStyle = "#fff"; cx.fillRect(0, 0, S, S);
+    cx.drawImage(im, (im.width - lado) / 2, (im.height - lado) / 2, lado, lado, 0, 0, S, S);
+    URL.revokeObjectURL(url);
+    PERFIL.foto = c.toDataURL("image/jpeg", .85); guardarPerfil(); if (!$("cuModal").hidden) { CU.vista = "main"; cuRender(); }
+  };
+  im.onerror = () => { URL.revokeObjectURL(url); toast("No se pudo leer esa imagen"); };
+  im.src = url;
+}
+$("cuBtn").addEventListener("click", abrirCuenta);
+$("cuModal").addEventListener("click", e => { if (e.target === $("cuModal")) cerrarCuenta(); });
+$("cuFile").addEventListener("change", e => { procesarFoto(e.target.files[0]); e.target.value = ""; });
+$("cuImp").addEventListener("change", e => { importarProgreso(e.target.files[0]); e.target.value = ""; });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("cuModal").hidden && $("cuDlg").hidden) cerrarCuenta(); });
+pintarCuBtn(); cuIniciar();
 
 buildMenus();
 showView("menuView");
