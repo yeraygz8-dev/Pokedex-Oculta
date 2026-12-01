@@ -1,0 +1,10 @@
+FONDOS PROPIOS
+==============
+Copia aquí tus imágenes (jpg, png, webp...) y ejecuta de nuevo crear_pokedex.py
+o actualizar_fondos.py para que la Pokédex las use:
+
+  fondos\menu       -> fondo del menú principal (fotos, paisajes, fanarts...)
+  fondos\desafios   -> fondo de los desafíos (volcanes, fuego, peligro...)
+
+Si una carpeta tiene imágenes, se usan solo esas. Si está vacía, la Pokédex usa
+sus propios fondos con ilustraciones oficiales de Pokémon.

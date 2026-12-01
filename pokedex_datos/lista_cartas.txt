@@ -1,0 +1,161 @@
+Cartas seleccionadas: 3939
+
+Pokémon o formas SIN carta (156):
+Mega Charizard Y
+Pikachu (Roquera)
+Pikachu (Aristócrata)
+Pikachu (Superstar)
+Pikachu (Doctora)
+Pikachu (Enmascarada)
+Mega Raichu X
+Mega Raichu Y
+Mega Clefable
+Mega Victreebel
+Mega Starmie
+Mega Pinsir
+Tauros de Paldea (Raza Ardiente)
+Tauros de Paldea (Raza Acuática)
+Mega Dragonite
+Mega Mewtwo Y
+Mega Meganium
+Mega Feraligatr
+Mega Skarmory
+Mega Sableye
+Mega Medicham
+Castform (Forma Sol)
+Castform (Forma Lluvia)
+Castform (Forma Nieve)
+Mega Banette
+Mega Chimecho
+Mega Absol Z
+Mega Staraptor
+Wormadam (Manto Arena)
+Wormadam (Manto Basura)
+Mega Garchomp Z
+Mega Lucario Z
+Mega Froslass
+Mega Heatran
+Giratina (Forma Origen)
+Mega Darkrai
+Shaymin (Forma Cielo)
+Mega Emboar
+Mega Excadrill
+Mega Scolipede
+Basculin (Raya Azul)
+Basculin (Raya Blanca)
+Darmanitan (Modo Daruma)
+Darmanitan de Galar (Modo Daruma)
+Mega Scrafty
+Mega Eelektross
+Mega Chandelure
+Mega Golurk
+Tornadus (Forma Tótem)
+Thundurus (Forma Tótem)
+Landorus (Forma Tótem)
+Keldeo (Forma Brío)
+Meloetta (Forma Danza)
+Mega Chesnaught
+Mega Delphox
+Greninja (Ash)
+Mega Greninja
+Mega Pyroar
+Floette (Flor Eterna)
+Mega Floette
+Mega Meowstic (Male)
+Mega Meowstic (Female)
+Aegislash (Forma Filo)
+Mega Malamar
+Mega Barbaracle
+Mega Dragalge
+Mega Hawlucha
+Pumpkaboo (Tamaño Pequeño)
+Pumpkaboo (Tamaño Grande)
+Pumpkaboo (Tamaño Supremo)
+Gourgeist (Tamaño Pequeño)
+Gourgeist (Tamaño Grande)
+Gourgeist (Tamaño Supremo)
+Zygarde (Forma 10%, Power Construct)
+Zygarde (Forma 50%, Power Construct)
+Zygarde (Forma Completa)
+Zygarde (Forma 10%)
+Mega Zygarde
+Hoopa (Forma Desatada)
+Mega Crabominable
+Oricorio (Estilo Animado)
+Oricorio (Estilo Plácido)
+Oricorio (Estilo Refinado)
+Rockruff (Own Tempo)
+Lycanroc (Forma Nocturna)
+Lycanroc (Forma Crepuscular)
+Wishiwashi (Forma Banco)
+Mega Golisopod
+Minior (Orange Meteor)
+Minior (Yellow Meteor)
+Minior (Green Meteor)
+Minior (Blue Meteor)
+Minior (Indigo Meteor)
+Minior (Violet Meteor)
+Minior (Red)
+Minior (Orange)
+Minior (Yellow)
+Minior (Green)
+Minior (Blue)
+Minior (Indigo)
+Minior (Violet)
+Mimikyu (Forma Descubierta)
+Mega Drampa
+Necrozma (Forma Crepuscular)
+Necrozma (Dawn)
+Magearna (Color Original)
+Mega Magearna
+Mega Magearna (Original)
+Mega Zeraora
+Appletun Gigamax
+Cramorant (Gulping)
+Cramorant (Gorging)
+Toxtricity (Forma Grave)
+Toxtricity Gigamax (Forma Grave)
+Obstagoon
+Perrserker
+Cursola
+Sirfetch’d
+Mr. Rime
+Runerigus
+Mega Falinks
+Eiscue (Cara Deshielo)
+Morpeko (Forma Voraz)
+Zacian (Forma Suprema)
+Zamazenta (Forma Suprema)
+Zarude (Papá)
+Basculegion
+Overqwil
+Enamorus (Forma Tótem)
+Maushold (Familia de Tres)
+Squawkabilly (Plumaje Azul)
+Squawkabilly (Plumaje Amarillo)
+Squawkabilly (Plumaje Blanco)
+Mega Scovillain
+Palafin (Forma Heroica)
+Mega Glimmora
+Tatsugiri (Forma Lánguida)
+Tatsugiri (Forma Estirada)
+Mega Tatsugiri (Forma Curvada)
+Mega Tatsugiri (Forma Lánguida)
+Mega Tatsugiri (Forma Estirada)
+Clodsire
+Dudunsparce (Tres Segmentos)
+Mega Baxcalibur
+Gimmighoul (Roaming)
+Koraidon (Sprinting Build)
+Koraidon (Gliding Build)
+Miraidon (Drive Mode)
+Miraidon (Glide Mode)
+Poltchageist
+Sinistcha
+Okidogi
+Electrofuria
+Ferromole
+Terapagos (Forma Teracristal)
+Terapagos (Forma Astral)
+
+Cartas descartadas por no tener imagen real: 1
